@@ -1,0 +1,552 @@
+@font-face {
+  font-family: Main;
+  src: url("fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Display;
+  src: url("fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    1rem/1.5 Main,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a,
+button,
+input,
+select {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid var(--focus, #164bd4);
+  outline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+dialog {
+  border: none;
+  color: inherit;
+  border-radius: 20px;
+  width: min(92%, 440px);
+  padding: 28px;
+}
+dialog::backdrop {
+  background: #16182777;
+  backdrop-filter: blur(4px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+:root {
+  --ink: #41232a;
+  --paper: #fffaf6;
+  --berry: #a42142;
+  --light: #fbe1df;
+  --line: #eddad2;
+  --focus: #2854b9;
+}
+html {
+  scroll-padding-top: 100px;
+  scroll-behavior: smooth;
+}
+body {
+  font-weight: 500;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 4;
+  border-bottom: 1px solid var(--line);
+}
+header:before {
+  content: "";
+  height: 7px;
+  background: repeating-linear-gradient(90deg, #b93151 0 20px, #ffb3bd 20px 40px);
+  display: block;
+}
+.deb-sardar-inner,
+main,
+footer {
+  width: min(93%, 1220px);
+  margin: auto;
+}
+.deb-sardar-inner,
+.deb-sardar-hero,
+.deb-sardar-link,
+.deb-sardar-row,
+dl div,
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.deb-sardar-inner {
+  padding: 13px 0;
+}
+.deb-sardar-brand,
+h1,
+h2,
+h3,
+.deb-sardar-row strong {
+  font-family: Display, Georgia, serif;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.deb-sardar-brand {
+  font-size: 2rem;
+  color: var(--berry);
+  font-weight: 850;
+}
+.deb-sardar-link,
+.deb-sardar-action {
+  background: var(--berry);
+  border-radius: 32px;
+  padding: 10px 17px;
+  font-weight: 750;
+  color: white;
+}
+#deb-sardar-count {
+  display: grid;
+  place-items: center;
+  background: white;
+  color: var(--berry);
+  border-radius: 20px;
+  font-size: 0.86rem;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+}
+.deb-sardar-hero {
+  margin: 24px 0 35px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #ffdce0;
+  color: #821636;
+  padding: 36px 4%;
+  position: relative;
+  min-height: 215px;
+}
+h1 {
+  font-size: clamp(2.4rem, 4.5vw, 4.3rem);
+  font-weight: 750;
+  max-width: 12em;
+}
+.deb-sardar-hero p {
+  margin-top: 12px;
+  color: #783142;
+}
+.deb-sardar-trio {
+  width: 39%;
+  align-self: stretch;
+  position: relative;
+  flex-shrink: 0;
+  mix-blend-mode: multiply;
+}
+.deb-sardar-trio i,
+.deb-sardar-photo,
+.deb-sardar-stamp {
+  display: block;
+  background: url(images/bakes.png) 0 0 /300% 300%;
+  aspect-ratio: 1;
+}
+.deb-sardar-trio i {
+  position: absolute;
+  width: 43%;
+  top: 50%;
+  transform: translateY(-54%) rotate(-12deg);
+}
+.deb-sardar-trio i:nth-child(2) {
+  left: 35%;
+  background-position: 50% 0;
+  transform: translateY(-34%) rotate(16deg);
+  width: 37%;
+}
+.deb-sardar-trio i:nth-child(3) {
+  left: 68%;
+  background-position: 100% 50%;
+  width: 35%;
+  transform: translateY(-77%) rotate(13deg);
+}
+.deb-sardar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  align-items: start;
+  gap: 32px;
+}
+h2 {
+  font-size: 1.85rem;
+}
+#deb-sardar-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+#deb-sardar-filters button {
+  font-size: 0.89rem;
+  padding: 8px 16px;
+  border-radius: 32px;
+  border: 1px solid #e7cec7;
+  min-height: 42px;
+  font-weight: 650;
+}
+#deb-sardar-filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+#deb-sardar-products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 16px;
+}
+article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.deb-sardar-photo-frame {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fbeddb;
+  margin-bottom: 14px;
+}
+article:nth-child(3n + 2) .deb-sardar-photo-frame {
+  background: #fbe3e8;
+}
+article:nth-child(3n) .deb-sardar-photo-frame {
+  background: #e5ecdc;
+}
+.deb-sardar-photo {
+  width: 76%;
+  mix-blend-mode: multiply;
+  transition: transform 0.3s;
+}
+article:hover .deb-sardar-photo {
+  transform: scale(1.055) rotate(-3deg);
+}
+h3 {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-weight: 680;
+}
+article p,
+aside p,
+dialog p,
+footer {
+  font-size: 0.9rem;
+  color: #75565c;
+  margin-top: 6px;
+}
+.deb-sardar-row {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.deb-sardar-row strong {
+  font-size: 1.15rem;
+}
+.deb-sardar-row button {
+  border-radius: 30px;
+  background: var(--light);
+  color: #911b39;
+  font-weight: 800;
+  min-height: 42px;
+  padding: 0 17px;
+}
+.deb-sardar-row button:hover,
+.deb-sardar-action:hover:enabled,
+.deb-sardar-link:hover {
+  background: #7f1431;
+  color: white;
+}
+aside {
+  background: white;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  padding: 24px;
+  position: sticky;
+  top: 100px;
+  max-height: calc(100vh - 120px);
+  overflow: auto;
+}
+#deb-sardar-empty {
+  padding: 25px 0;
+  text-align: center;
+}
+.deb-sardar-stamp {
+  width: 82px;
+  margin: 0 auto 9px;
+  background-position: 50% 50%;
+  border-radius: 50%;
+  transform: rotate(-15deg);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  text-align: left;
+  font-size: 0.84rem;
+}
+th,
+td {
+  padding: 11px 1px;
+  border-bottom: 1px solid var(--line);
+}
+th:last-child,
+td:last-child {
+  text-align: right;
+}
+td:nth-child(2) {
+  white-space: nowrap;
+}
+td span {
+  display: inline-block;
+  min-width: 24px;
+  text-align: center;
+}
+td button {
+  background: #f8eeeb;
+  width: 31px;
+  height: 36px;
+  border-radius: 12px;
+}
+td:first-child button {
+  display: block;
+  width: auto;
+  background: none;
+  color: var(--berry);
+  text-decoration: underline;
+  font-size: 0.77rem;
+}
+#deb-sardar-fee {
+  font-size: 0.85rem;
+}
+progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--berry);
+}
+dl {
+  margin: 15px 0;
+}
+dl div,
+li {
+  font-size: 0.94rem;
+  padding: 6px 0;
+}
+dl div:last-child {
+  font-size: 1.13rem;
+  border-top: 1px dashed #c5a8a4;
+  padding-top: 16px;
+  margin-top: 6px;
+  font-weight: 800;
+}
+.deb-sardar-action {
+  width: 100%;
+  min-height: 49px;
+}
+.deb-sardar-return {
+  display: block;
+  text-align: center;
+  padding: 14px 0 0;
+  color: var(--berry);
+  font-weight: 650;
+  font-size: 0.87rem;
+}
+dialog p {
+  padding: 13px 0;
+}
+footer {
+  margin: 48px auto 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+#deb-sardar-toast:not(:empty) {
+  background: var(--ink);
+  border-radius: 24px;
+  color: white;
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  width: max-content;
+  max-width: 92%;
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+}
+@media (max-width: 1080px) {
+  #deb-sardar-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .deb-sardar-layout {
+    grid-template-columns: minmax(0, 1fr) 323px;
+    gap: 22px;
+  }
+}
+@media (max-width: 800px) {
+  .deb-sardar-layout {
+    display: block;
+  }
+  aside {
+    position: static;
+    margin-top: 32px;
+    max-height: none;
+    padding: 18px;
+  }
+  .deb-sardar-hero {
+    margin: 16px 0 22px;
+    padding: 24px 5%;
+    min-height: 160px;
+  }
+  .deb-sardar-hero p {
+    font-size: 0.9rem;
+  }
+  .deb-sardar-brand {
+    font-size: 1.55rem;
+  }
+  .deb-sardar-link {
+    font-size: 0.88rem;
+    padding: 9px 14px;
+  }
+  #deb-sardar-filters {
+    gap: 6px;
+  }
+  #deb-sardar-filters button {
+    font-size: 0.82rem;
+    padding: 5px 12px;
+  }
+  .deb-sardar-row button {
+    padding: 0 13px;
+  }
+  article p {
+    font-size: 0.81rem;
+  }
+  h2 {
+    font-size: 1.6rem;
+  }
+}
+@media (max-width: 550px) {
+  .deb-sardar-hero {
+    display: block;
+    text-align: center;
+    padding: 24px 12px 12px;
+  }
+  .deb-sardar-trio {
+    width: 70%;
+    height: 105px;
+    margin: 4px auto 0;
+  }
+  .deb-sardar-trio i {
+    max-width: 108px;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 7.5vw, 2.25rem);
+    margin: auto;
+  }
+  .deb-sardar-hero p {
+    margin: 8px auto 0;
+    max-width: 26ch;
+  }
+  #deb-sardar-products {
+    gap: 22px 12px;
+  }
+  .deb-sardar-photo {
+    width: 90%;
+  }
+  .deb-sardar-photo-frame {
+    border-radius: 16px;
+  }
+  .deb-sardar-row {
+    gap: 4px;
+  }
+  .deb-sardar-row button {
+    padding: 0 12px;
+    font-size: 0.9rem;
+  }
+  .deb-sardar-row strong {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.deb-sardar-trio {
+  mix-blend-mode:normal;
+}
+.deb-sardar-trio i, .deb-sardar-photo {
+  filter:brightness(1.09) saturate(.95);
+  mix-blend-mode:multiply;
+  mask-image:radial-gradient(ellipse at center,black 60%,transparent 73%);
+}
+.deb-sardar-trio i:first-child,.deb-sardar-photo {
+  mask-image:linear-gradient(90deg,transparent,black 5% 95%,transparent),linear-gradient(0deg,transparent,black 5% 95%,transparent);
+  mask-composite:intersect;
+}
+.deb-sardar-trio i:first-child {left:-4%}
+.deb-sardar-trio i:nth-child(3){left:71%}

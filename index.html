@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deb Club | Deb Sardar</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="deb-sardar-inner">
+        <a class="deb-sardar-brand" href="#deb-sardar-top">Deb Club<span>.</span></a>
+        <a class="deb-sardar-link" href="#deb-sardar-box"
+          >My box <span id="deb-sardar-count" aria-live="polite">0</span></a
+        >
+      </div>
+    </header>
+    <main id="deb-sardar-top">
+      <section class="deb-sardar-hero">
+        <div>
+          <h1>Build a bakery box<span>.</span></h1>
+          <p>Mix and match your favourites, one bake at a time.</p>
+        </div>
+        <div class="deb-sardar-trio" aria-hidden="true"><i></i><i></i><i></i></div>
+      </section>
+      <div class="deb-sardar-layout">
+        <section>
+          <h2 id="deb-sardar-menu" tabindex="-1">The bake shelf</h2>
+          <div id="deb-sardar-filters" role="group" aria-label="Filter by category"></div>
+          <div id="deb-sardar-products"></div>
+        </section>
+        <aside id="deb-sardar-box" tabindex="-1" aria-labelledby="deb-sardar-order">
+          <h2 id="deb-sardar-order">Your box</h2>
+          <div id="deb-sardar-empty">
+            <div class="deb-sardar-stamp" aria-hidden="true"></div>
+            <strong>Your box is empty</strong>
+            <p>Pick a bake to get started.</p>
+          </div>
+          <table hidden>
+            <thead>
+              <tr>
+                <th>Bake</th>
+                <th>Qty</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="deb-sardar-fee"></p>
+          <progress
+            id="deb-sardar-progress"
+            aria-label="Free delivery progress"
+            max="500"
+            value="0"
+          ></progress>
+          <div id="deb-sardar-bill"></div>
+          <button class="deb-sardar-action" id="deb-sardar-checkout" disabled>
+            Preview checkout →
+          </button>
+          <a class="deb-sardar-return" href="#deb-sardar-menu">Back to the menu ↑</a>
+        </aside>
+      </div>
+    </main>
+    <footer>Crumb Club · A demo bakery by Debendu Sardar</footer>
+    <div role="status" id="deb-sardar-toast"></div>
+    <dialog id="deb-sardar-preview" aria-labelledby="deb-sardar-title">
+      <h2 id="deb-sardar-title">Your bakery box</h2>
+      <p>Demo checkout only. No order or payment will be processed.</p>
+      <ul></ul>
+      <div id="deb-sardar-review"></div>
+      <button class="deb-sardar-action" id="deb-sardar-edit">Back to your box</button>
+    </dialog>
+  </body>
+</html>
