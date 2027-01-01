@@ -1,4 +1,4 @@
-# Crumb Club | Mini E-Commerce App
+# Deb-Club | Mini E-Commerce App
 
 Build a bakery box from nine fictional products. Filter the catalogue by category, add items and adjust quantities in the cart. The checkout preview shows an order summary without collecting payment or personal details.
 
